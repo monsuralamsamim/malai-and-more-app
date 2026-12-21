@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>মালাই এন্ড মোর — মেনু ও অর্ডার</title>
+<style>
+:root{
+  --bg:#faf3e7; --card:#fffdf8; --ink:#33190b; --muted:#7a5c48;
+  --brand:#7c2d12; --brand2:#a33b1f; --amber:#d97706; --amber-soft:#fdeeda;
+  --line:#ecdcc8; --green:#128c4b; --wa:#1faa55; --chip:#fff3e2;
+  --shadow:0 2px 10px rgba(80,40,10,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1d110a; --card:#2a1a10; --ink:#f7ead9; --muted:#c9a98c;
+    --brand:#e8a06a; --brand2:#f0b183; --amber:#f59e0b; --amber-soft:#3a2413;
+    --line:#4a2f1c; --chip:#33200f; --shadow:0 2px 10px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
+h1,h2,.baloo{font-family:'Noto Sans Bengali','Noto Sans Bengali','Hind Siliguri',sans-serif}
+button{font-family:inherit;cursor:pointer}
+img{display:block}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#fff}
+.hero img.bg{width:100%;height:340px;object-fit:cover;object-position:center 56%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,12,2,.42),rgba(30,12,2,.05) 40%,rgba(30,12,2,.78))}
+.hero .inner{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 18px;max-width:1080px;margin:0 auto}
+.hero h1{margin:0;font-size:44px;line-height:1.05;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hero .tag{display:inline-block;margin-top:6px;background:var(--brand2);color:#fff;padding:2px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.hero .loc{margin-top:8px;font-size:15px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero .actions a{
+  display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 16px;border-radius:999px;
+  font-weight:700;font-size:15px;text-decoration:none;color:#fff}
+.btn-call{background:#fff;color:#7c2d12 !important}
+.btn-wa{background:var(--wa)}
+.btn-fb{background:#1877f2}
+.gear{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:none;
+  background:rgba(30,12,2,.55);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;z-index:3}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+
+/* ---------- Offer banner ---------- */
+.offer{margin-top:16px;border-radius:20px;overflow:hidden;position:relative;color:#fff;
+  background:linear-gradient(120deg,#9a3412,#c2410c 55%,#d97706);box-shadow:0 10px 26px rgba(120,45,5,.35)}
+.offer img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
+.offer .otext{padding:20px 20px 22px;text-align:center;position:relative}
+.offer.hasimg .otext{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;
+  background:linear-gradient(transparent,rgba(30,10,0,.85))}
+.offer .otag{display:inline-block;background:#fff;color:#c2410c;font-weight:800;font-size:13px;
+  letter-spacing:2px;padding:2px 14px;border-radius:999px;text-transform:uppercase}
+.offer .otitle{font-family:'Noto Sans Bengali','Noto Sans Bengali','Hind Siliguri',sans-serif;font-size:40px;font-weight:800;line-height:1.12;margin-top:8px;
+  text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.offer .osub{font-size:16.5px;font-weight:600;margin-top:4px;color:#ffe9d2}
+.offer.hidden{display:none}
+.offer-preview{margin-top:12px}
+.offer-preview .offer{margin-top:0}
+
+/* ---------- Table bar ---------- */
+.tablebar{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.tablebar .q{font-weight:700;font-size:17px;margin-bottom:10px}
+.tables{display:flex;gap:8px;flex-wrap:wrap}
+.tables button{flex:1;min-width:70px;min-height:46px;border-radius:12px;border:2px solid var(--line);
+  background:var(--chip);color:var(--ink);font-size:16px;font-weight:700}
+.tables button.on{background:var(--brand2);border-color:var(--brand2);color:#fff}
+
+/* ---------- Search + chips ---------- */
+.search{margin-top:14px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:4px 16px;box-shadow:var(--shadow)}
+.search input{flex:1;border:none;outline:none;background:none;color:var(--ink);font-family:inherit;font-size:16px;min-height:42px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 2px 10px}
+.chips button{flex:0 0 auto;min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-weight:600;font-size:15px}
+.chips button.on{background:var(--brand2);border-color:var(--brand2);color:#fff}
+
+/* ---------- Menu ---------- */
+section.cat{margin-top:10px;scroll-margin-top:74px}
+section.cat h2{display:flex;align-items:center;gap:10px;font-size:25px;margin:18px 2px 12px;color:var(--brand)}
+section.cat h2::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+.cat-banner{position:relative;border-radius:18px;overflow:hidden;margin:20px 0 12px;box-shadow:var(--shadow)}
+.cat-banner img{width:100%;height:150px;object-fit:cover;display:block}
+.cat-banner .shade{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(30,12,2,.78))}
+.cat-banner h2{position:absolute;left:16px;bottom:8px;margin:0;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cat-banner h2::after{display:none}
+.adm-cat-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.adm-cat-head img{width:64px;height:44px;object-fit:cover;border-radius:10px}
+.adm-cat-head h3{flex:1;margin:0}
+.adm-cat-head button{min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-weight:700;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)} .hero img.bg{height:410px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card .ph{position:relative}
+.card .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .price{position:absolute;left:8px;bottom:8px;background:rgba(30,12,2,.82);color:#ffd9a8;
+  font-weight:700;padding:2px 12px;border-radius:999px;font-size:16px;display:flex;align-items:baseline;gap:7px}
+.card .price .old{color:#f3c9a8;font-size:13.5px;font-weight:500;text-decoration:line-through}
+.card .off{position:absolute;top:8px;left:8px;background:#c2410c;color:#fff;font-weight:800;
+  padding:3px 11px;border-radius:999px;font-size:14px;box-shadow:0 3px 10px rgba(60,20,0,.45)}
+.savings{display:flex;justify-content:space-between;font-weight:700;color:var(--green);padding:8px 2px 0;font-size:16px}
+.line .nm span s{color:var(--muted)}
+.line .nm .offtxt{color:var(--green);font-weight:700}
+.card .soldout{position:absolute;inset:0;background:rgba(20,10,4,.55);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-family:'Baloo Da 2';font-size:22px;font-weight:700}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .name{font-weight:600;font-size:16.5px;line-height:1.3;flex:1}
+.addbtn{min-height:42px;border:none;border-radius:12px;background:var(--amber);color:#fff;font-weight:700;font-size:16px;width:100%}
+.addbtn:disabled{background:var(--line);color:var(--muted)}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--amber-soft);border-radius:12px;overflow:hidden}
+.stepper button{width:48px;height:42px;border:none;background:transparent;font-size:22px;font-weight:700;color:var(--brand2)}
+.stepper .qty{font-weight:700;font-size:17px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:26px 10px;font-size:16px}
+
+/* ---------- Cart bar ---------- */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(transparent,var(--bg) 34%)}
+.cartbar .in{max-width:1080px;margin:0 auto;background:var(--brand2);color:#fff;border-radius:18px;
+  display:flex;align-items:center;gap:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(60,25,5,.35)}
+.cartbar .info{flex:1;line-height:1.25}
+.cartbar .info b{font-size:18px}
+.cartbar .info span{display:block;font-size:13.5px;opacity:.88}
+.cartbar button{min-height:46px;border:none;border-radius:12px;background:#fff;color:var(--brand2);
+  font-weight:800;font-size:16px;padding:0 20px}
+.cartbar.hidden{display:none}
+
+/* ---------- Sheets / modals ---------- */
+.overlay{position:fixed;inset:0;background:rgba(24,10,3,.6);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;
+  padding:18px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:24px}}
+.sheet h2{margin:0 0 4px;font-size:26px;color:var(--brand)}
+.sheet .sub{color:var(--muted);margin-bottom:14px;font-size:15px}
+.x{float:right;width:40px;height:40px;border-radius:50%;border:none;background:var(--chip);color:var(--ink);font-size:18px}
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line img{width:52px;height:40px;object-fit:cover;border-radius:9px}
+.line .nm{flex:1;font-weight:600;line-height:1.3}
+.line .nm span{display:block;color:var(--muted);font-weight:500;font-size:14px}
+.line .stepper button{width:38px;height:38px;font-size:19px}
+.line .amt{font-weight:700;min-width:64px;text-align:right}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:14px 2px 4px}
+.field{margin-top:12px}
+.field label{display:block;font-weight:600;margin-bottom:5px;font-size:15px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
+  color:var(--ink);font-family:inherit;font-size:16px;padding:11px 13px;outline:none}
+.field textarea{resize:vertical;min-height:56px}
+.wabtn{width:100%;min-height:54px;border:none;border-radius:14px;background:var(--wa);color:#fff;
+  font-size:18px;font-weight:800;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:9px}
+.ghostbtn{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
+  color:var(--ink);font-weight:700;font-size:15.5px;margin-top:10px}
+.note{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* ---------- Admin ---------- */
+.pinwrap{text-align:center;padding:8px 0 4px}
+.pinwrap input{width:170px;text-align:center;font-size:26px;letter-spacing:8px;border:2px solid var(--line);
+  border-radius:14px;background:var(--card);color:var(--ink);padding:10px;outline:none}
+.adm-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.adm-tools button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink);font-weight:700;font-size:15px;padding:6px}
+.adm-tools button.primary{background:var(--amber);border-color:var(--amber);color:#fff}
+.adm-cat{margin-top:18px}
+.adm-cat h3{font-family:'Baloo Da 2';color:var(--brand);margin:0 0 8px;font-size:20px}
+.adm-row{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:8px;margin-bottom:8px}
+.adm-row img{width:56px;height:42px;object-fit:cover;border-radius:9px;flex:0 0 auto}
+.adm-row .grow{flex:1;min-width:0}
+.adm-row input.nm{width:100%;border:none;background:none;color:var(--ink);font-family:inherit;
+  font-weight:600;font-size:15.5px;outline:none;padding:2px 0}
+.adm-row .pr{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13.5px;flex-wrap:wrap;margin-top:3px}
+.adm-row input.price{width:58px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);
+  color:var(--ink);font-family:inherit;font-size:15px;padding:5px 7px;outline:none}
+.adm-row .pct{font-weight:800;color:var(--green);font-size:13.5px}
+.disc-preview{margin-top:8px;font-weight:700;color:var(--green);font-size:15px;min-height:22px}
+.adm-row .tog{min-height:38px;padding:0 12px;border-radius:999px;border:none;font-weight:700;font-size:13.5px;background:#dcf3e4;color:#0d6b38}
+.adm-row .tog.off{background:#f6dcd2;color:#9a3412}
+.adm-row .del{width:38px;height:38px;border-radius:50%;border:none;background:var(--chip);color:#b3261e;font-size:16px;flex:0 0 auto}
+.addform{background:var(--card);border:1.5px dashed var(--amber);border-radius:16px;padding:14px;margin-top:16px}
+.addform h3{margin:0 0 6px;font-family:'Baloo Da 2';color:var(--brand);font-size:20px}
+.photopick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px;max-height:190px;overflow-y:auto}
+.photopick img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;border:3px solid transparent;cursor:pointer}
+.photopick img.sel{border-color:var(--amber)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:#33190b;color:#ffe9d2;
+  padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+/* ---------- App Creator ---------- */
+.creator{margin:34px auto 4px;max-width:520px;border-radius:24px;overflow:hidden;text-align:center;color:#fff;
+  background:linear-gradient(160deg,#5a2110,#7c2d12 55%,#a33b1f);box-shadow:0 10px 28px rgba(80,40,10,.35);
+  padding:26px 20px 24px;position:relative}
+.creator::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(255,217,168,.45);border-radius:18px;pointer-events:none}
+.creator img{width:118px;height:118px;object-fit:cover;object-position:center 18%;border-radius:50%;
+  margin:0 auto;border:4px solid #f5b96a;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.creator .role{margin-top:14px;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ffd9a8}
+.creator .cname{font-family:'Noto Sans Bengali','Noto Sans Bengali','Hind Siliguri',sans-serif;font-size:32px;font-weight:800;line-height:1.15;margin-top:2px}
+.creator .cline{margin-top:6px;font-size:15px;color:#ffe9d2}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 16px 8px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="bg" src="assets/hero-banner.webp" alt="মালাই চা, রঙিন জুস ও শেক, স্ট্রবেরি ওয়াফেল এবং পোড়া রুটির নতুন ব্যানার ছবি">
+  <div class="shade"></div>
+  <button class="gear" id="gearBtn" aria-label="এডমিন প্যানেল">⚙️</button>
+  <div class="inner">
+    <h1>মালাই এন্ড মোর</h1>
+    <span class="tag">চুমুকে স্বাদে তৃপ্তি</span>
+    <div class="loc">📍 ফাজিলপুর বাজার, গ্রামীণ ব্যাংকের অপজিটে, ফেনী</div>
+    <div class="actions">
+      <a class="btn-call" href="tel:+8801632561246">📞 01632-561246</a>
+      <a class="btn-wa" href="https://wa.me/8801632561246" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn-fb" href="https://www.facebook.com/share/1JkxA3uqCR" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="offer hidden" id="offerBanner" aria-label="বিশেষ অফার"></section>
+
+  <div class="tablebar">
+    <div class="q">আপনি কোথায় বসেছেন?</div>
+    <div class="tables" id="tables">
+      <button data-t="টেবিল 1">টেবিল 1</button>
+      <button data-t="টেবিল 2">টেবিল 2</button>
+      <button data-t="টেবিল 3">টেবিল 3</button>
+      <button data-t="পার্সেল">পার্সেল</button>
+    </div>
+  </div>
+
+  <div class="search">
+    <span>🔍</span>
+    <input id="search" type="search" placeholder="খাবার খুঁজুন… যেমন: মালাই চা">
+  </div>
+
+  <nav class="chips" id="chips"></nav>
+  <main id="menu"></main>
+
+  <section class="creator">
+    <img src="assets/creator-monsur.jpg" alt="মনসুর আলম শামিম">
+    <div class="role">App Creator</div>
+    <div class="cname">মনসুর আলম শামিম</div>
+    <div class="cline">মালাই এন্ড মোর অ্যাপটি তৈরি করেছেন</div>
+  </section>
+
+  <footer>
+    মালাই এন্ড মোর · ফাজিলপুর বাজার, গ্রামীণ ব্যাংকের অপজিটে, ফেনী<br>
+    অর্ডার করতে কল করুন: <a href="tel:+8801632561246" style="color:var(--brand2);font-weight:700">01632-561246</a>
+  </footer>
+</div>
+
+<div class="cartbar hidden" id="cartbar">
+  <div class="in">
+    <div class="info"><b id="cartTotal">৳0</b><span id="cartCount"></span></div>
+    <button id="openCart">অর্ডার দেখুন →</button>
+  </div>
+</div>
+
+<!-- Cart sheet -->
+<div class="overlay" id="cartOverlay">
+  <div class="sheet">
+    <button class="x" data-close="cartOverlay">✕</button>
+    <h2>আপনার অর্ডার</h2>
+    <div class="sub" id="cartWhere"></div>
+    <div id="cartLines"></div>
+    <div class="savings" id="savingsRow" style="display:none"><span>ডিসকাউন্টে সাশ্রয়</span><span id="savingsAmt">৳0</span></div>
+    <div class="total"><span>মোট</span><span id="grandTotal">৳0</span></div>
+    <div class="field">
+      <label for="custName">আপনার নাম (ইচ্ছা হলে)</label>
+      <input id="custName" type="text" placeholder="নাম লিখুন">
+    </div>
+    <div class="field">
+      <label for="custNote">বিশেষ কিছু বলতে চাইলে</label>
+      <textarea id="custNote" placeholder="যেমন: চিনি কম দেবেন"></textarea>
+    </div>
+    <button class="wabtn" id="sendWa">WhatsApp-এ অর্ডার পাঠান</button>
+    <button class="ghostbtn" id="clearCart">সব বাদ দিন</button>
+    <p class="note">অর্ডার পাঠালে WhatsApp খুলবে — সেখানে শুধু Send চাপলেই অর্ডার দোকানে পৌঁছে যাবে।</p>
+  </div>
+</div>
+
+<!-- Admin sheet -->
+<div class="overlay" id="adminOverlay">
+  <div class="sheet">
+    <button class="x" data-close="adminOverlay">✕</button>
+    <div id="pinView">
+      <h2>এডমিন প্যানেল</h2>
+      <div class="sub">মালিকের জন্য — PIN দিন</div>
+      <div class="pinwrap">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••••">
+        <button class="wabtn" id="pinBtn" style="background:var(--amber)">ঢুকুন</button>
+      </div>
+    </div>
+    <div id="adminView" style="display:none">
+      <h2>এডমিন প্যানেল</h2>
+      <div class="sub">বর্তমান দাম ও আগের দাম বসালে ডিসকাউন্টের পার্সেন্ট অটোমেটিক বের হয়ে যাবে। আইটেম চালু/বন্ধ ও নতুন আইটেম যোগও করা যাবে।</div>
+      <div class="adm-tools">
+        <button class="primary" id="exportBtn">💾 মেনু সেভ করুন (ফাইল)</button>
+        <button id="importBtn">📂 সেভ করা মেনু লোড করুন</button>
+        <button id="copyBtn">📋 মেনু কপি করুন</button>
+        <button id="resetBtn">↩️ আগের মেনুতে ফিরুন</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+      <p class="note">পরিবর্তন এই মোবাইলেই সাথে সাথে দেখা যাবে। স্থায়ীভাবে রাখতে “মেনু সেভ করুন” দিয়ে ফাইলটি রেখে দিন — পরে লোড করলেই ফিরে আসবে। সব কাস্টমারের জন্য স্থায়ী করতে সেভ করা ফাইলটি অ্যাপ বানানো ব্যক্তিকে পাঠিয়ে দিন।</p>
+
+      <div class="addform">
+        <h3>📣 অফার ব্যানার (সবার উপরে দেখাবে)</h3>
+        <div class="field"><label>অফারের বড় লেখা</label><input id="offerTitle" type="text" placeholder="যেমন: 99% OFF / একটার সাথে একটা ফ্রি"></div>
+        <div class="field"><label>নিচের ছোট লেখা (ইচ্ছা হলে)</label><input id="offerSub" type="text" placeholder="যেমন: আজকেই শেষ দিন! সব চায়ের উপর"></div>
+        <div class="field"><label>অফারের ছবি (ইচ্ছা হলে)</label><input id="offerPhotoFile" type="file" accept="image/*"></div>
+        <div class="offer-preview" id="offerPreview"></div>
+        <button class="wabtn" id="saveOfferBtn" style="background:#c2410c">অফার চালু করুন</button>
+        <button class="ghostbtn" id="removeOfferBtn">অফার বন্ধ করুন</button>
+        <p class="note">অফার চালু করলে এই মোবাইলে সাথে সাথে অ্যাপের উপরে ব্যানার দেখাবে। সব কাস্টমারের কাছে পৌঁছাতে উপরের “মেনু সেভ করুন” ফাইলটি অ্যাপ বানানো ব্যক্তিকে পাঠিয়ে দিন — তাহলে অফারটা সবার জন্য স্থায়ী হবে।</p>
+      </div>
+
+      <div class="addform">
+        <h3>➕ নতুন আইটেম যোগ করুন</h3>
+        <div class="field"><label>আইটেমের নাম</label><input id="newName" type="text" placeholder="যেমন: স্পেশাল মালাই কফি"></div>
+        <div class="field"><label>বর্তমান দাম (টাকা)</label><input id="newPrice" type="number" min="1" placeholder="যেমন: 60"></div>
+        <div class="field"><label>আগের দাম (টাকা) — ডিসকাউন্ট থাকলে</label><input id="newOldPrice" type="number" min="0" placeholder="যেমন: 80 (না থাকলে খালি রাখুন)"></div>
+        <div class="disc-preview" id="newDiscPreview"></div>
+        <div class="field"><label>ক্যাটাগরি</label><select id="newCat"></select></div>
+        <div class="field"><label>ছবি বেছে নিন</label><div class="photopick" id="photoPick"></div></div>
+        <div class="field"><label>অথবা নিজের ছবি দিন</label><input id="newPhotoFile" type="file" accept="image/*"></div>
+        <button class="wabtn" id="addItemBtn" style="background:var(--amber)">আইটেম যোগ করুন</button>
+      </div>
+
+      <div class="addform">
+        <h3>➕ নতুন ক্যাটাগরি</h3>
+        <div class="field"><label>ক্যাটাগরির নাম</label><input id="newCatName" type="text" placeholder="যেমন: আইসক্রিম কর্নার"></div>
+        <div class="field"><label>ক্যাটাগরির ছবি বেছে নিন (ইচ্ছা হলে)</label><div class="photopick" id="catPhotoPick"></div></div>
+        <div class="field"><label>অথবা নিজের ছবি দিন</label><input id="newCatPhotoFile" type="file" accept="image/*"></div>
+        <button class="wabtn" id="addCatBtn" style="background:var(--amber)">ক্যাটাগরি যোগ করুন</button>
+        <p class="note">ছবি দিলে কাস্টমারের মেনুতে ক্যাটাগরির নামের সাথে বড় ব্যানার ছবি দেখাবে।</p>
+      </div>
+      <input type="file" id="catImgFile" accept="image/*" style="display:none">
+
+      <div id="adminList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var WA_NUMBER = "8801632561246";
+var ADMIN_PIN = "561246";
+
+var DEFAULT_MENU = [
+ {name:"রং চা কর্নার", items:[
+  ["রং চা",10,"rong-cha.jpg"],["পিনিক রং চা",20,"masala-tea.jpg"],["লেবু রং চা",20,"lemon-tea.jpg"],
+  ["তেঁতুল রং চা",20,"rong-cha-2.jpg"],["স্পেশাল মাসালা রং চা",20,"masala-tea.jpg"],
+  ["অরেঞ্জ রং চা",30,"orange-tea.jpg"],["মাল্টা রং চা",30,"orange-tea-2.jpg"],
+  ["হানি টি",30,"honey-tea.jpg"],["গ্রিন টি",40,"green-tea.jpg"]]},
+ {name:"দুধ চা কর্নার", items:[
+  ["গরুর দুধ চা (ওয়ানটাইম কাপে)",15,"dudh-cha.jpg"],["গরুর দুধ চা (কাচের কাপে)",20,"dudh-cha-2.jpg"],
+  ["সুগার ফ্রি গরুর দুধ চা",20,"kulhad-cha-2.jpg"],["স্পেশাল মাসালা দুধ চা",30,"kulhad-cha.jpg"],
+  ["হরলিক্স দুধ চা",40,"milk-coffee.jpg"],["চকলেট দুধ চা",50,"chocolate-cha.jpg"],
+  ["তান্দুরী দুধ চা",50,"tandoori-chai.jpg"],["মালাই দুধ চা",40,"malai-cha.jpg"]]},
+ {name:"কফি কর্নার", items:[
+  ["ব্ল্যাক কফি",30,"black-coffee.jpg"],["মিল্ক কফি",50,"milk-coffee.jpg"],["কোল্ড কফি",80,"cold-coffee.jpg"]]},
+ {name:"পোড়া রুটি কর্নার", items:[
+  ["পোড়া রুটি, মালাই চা",60,"pora-ruti.jpg"],["শুধু চিনির পোড়া রুটি",20,"toast.jpg"]]},
+ {name:"জুস কর্নার", items:[
+  ["জিরা পানি",40,"jeera-pani.jpg"],["লেমন মিন্ট জুস",70,"lemon-mint-juice.jpg"],
+  ["অরেঞ্জ জুস",70,"orange-juice.jpg"],["ম্যাংগো জুস",80,"mango-juice.jpg"],["তরমুজ জুস",80,"watermelon-juice.jpg"]]},
+ {name:"মকটেল কর্নার", items:[
+  ["লেমন মকটেল",70,"lemon-mocktail.jpg"],["অরেঞ্জ মকটেল",80,"orange-mocktail.jpg"],["ম্যাংগো মকটেল",90,"mango-mocktail.jpg"]]},
+ {name:"মিল্ক শেক কর্নার", items:[
+  ["ভ্যানিলা মিল্ক শেক",90,"vanilla-shake.jpg"],["চকলেট মিল্ক শেক",90,"chocolate-shake.jpg"],
+  ["ম্যাংগো মিল্ক শেক",90,"mango-shake.jpg"],["স্ট্রবেরি মিল্ক শেক",90,"strawberry-shake.jpg"]]},
+ {name:"লাচ্ছি কর্নার", items:[
+  ["সল্টেড লাচ্ছি",70,"lassi-salted.jpg"],["সুইট লাচ্ছি",80,"lassi-sweet.jpg"],
+  ["ম্যাংগো লাচ্ছি",90,"mango-lassi.jpg"],["স্ট্রবেরি লাচ্ছি",90,"strawberry-lassi.jpg"],
+  ["ভ্যানিলা লাচ্ছি",90,"lassi-sweet-2.jpg"],["চকলেট লাচ্ছি",95,"chocolate-shake.jpg"]]},
+ {name:"ওয়াফেল কর্নার", items:[
+  ["প্লেন ওয়াফেল",70,"waffle-plain.jpg"],["চকলেট ওয়াফেল",90,"waffle-chocolate.jpg"],
+  ["স্ট্রবেরি ওয়াফেল",90,"waffle-strawberry.jpg"],["চকলেট স্ট্রবেরি মিক্স",150,"waffle-strawberry.jpg"]]},
+ {name:"নাস্তা কর্নার", items:[
+  ["দই চিড়া",50,"doi-chira.jpg"],["দই চিড়া পার্সেল",60,"doi-chira-2.jpg"],["দুধ ড্যানিস",40,"danish.jpg"]]},
+ {name:"ঝাল কর্নার", items:[
+  ["স্পেশাল ডিম রোল",50,"dim-roll.jpg"],["টোস্টার ব্রেড",20,"toast.jpg"],
+  ["ফুচকা (ছোট)",30,"fuchka.jpg"],["ফুচকা (মাঝারি)",40,"fuchka-2.jpg"],["ফুচকা (বড়)",50,"fuchka-3.jpg"],
+  ["ঝাল মুড়ি",20,"jhal-muri.jpg"]]}
+];
+
+var PHOTOS = ["rong-cha.jpg","lemon-tea.jpg","green-tea.jpg","honey-tea.jpg","masala-tea.jpg","orange-tea.jpg",
+ "dudh-cha.jpg","kulhad-cha.jpg","malai-cha.jpg","tandoori-chai.jpg","chocolate-cha.jpg","black-coffee.jpg",
+ "milk-coffee.jpg","cold-coffee.jpg","pora-ruti.jpg","jeera-pani.jpg","lemon-mint-juice.jpg","orange-juice.jpg",
+ "mango-juice.jpg","watermelon-juice.jpg","lemon-mocktail.jpg","orange-mocktail.jpg","mango-mocktail.jpg",
+ "vanilla-shake.jpg","chocolate-shake.jpg","mango-shake.jpg","strawberry-shake.jpg","lassi-sweet.jpg",
+ "lassi-salted.jpg","mango-lassi.jpg","strawberry-lassi.jpg","waffle-plain.jpg","waffle-chocolate.jpg",
+ "waffle-strawberry.jpg","doi-chira.jpg","danish.jpg","dim-roll.jpg","toast.jpg","fuchka.jpg","jhal-muri.jpg"];
+
+var uid = 1;
+function safeImg(img){
+  img=String(img||"");
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(img)) return img;
+  if (/^https:\/\/[^\s"'<>]+$/.test(img)) return img;
+  if (/^[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|gif)$/.test(img)) return img;
+  return PHOTOS[0];
+}
+function buildMenu(src){
+  return src.map(function(c){
+    return {id:"c"+(uid++), name:String(c.name||""), img:c.img?safeImg(c.img):"", items:(c.items||[]).map(function(it){
+      if (Array.isArray(it)) return {id:"i"+(uid++), name:String(it[0]), price:+it[1]||0, oldPrice:+it[3]||0, img:safeImg(it[2]), available:true};
+      return {id:"i"+(uid++), name:String(it.name||""), price:+it.price||0, oldPrice:+it.oldPrice||0, img:safeImg(it.img), available:it.available!==false};
+    })};
+  });
+}
+var menu = buildMenu(DEFAULT_MENU);
+var offer = {title:"", sub:"", img:""};
+var cart = {};
+var tableSel = "";
+var searchQ = "";
+
+function imgSrc(img){ return (img.indexOf("data:")===0 || img.indexOf("http")===0) ? img : "assets/"+img; }
+function findItem(id){
+  for (var i=0;i<menu.length;i++) for (var j=0;j<menu[i].items.length;j++)
+    if (menu[i].items[j].id===id) return menu[i].items[j];
+  return null;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function discountPct(price,oldPrice){
+  price=+price||0; oldPrice=+oldPrice||0;
+  if (oldPrice<=price || oldPrice<=0) return 0;
+  return Math.round((oldPrice-price)/oldPrice*100);
+}
+function toast(msg){
+  var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600);
+}
+
+function offerHtml(o){
+  if (!o || (!o.title && !o.img)) return "";
+  return (o.img?'<img src="'+esc(imgSrc(o.img))+'" alt="'+esc(o.title||"বিশেষ অফার")+'">':'')+
+    '<div class="otext"><span class="otag">বিশেষ অফার</span>'+
+    (o.title?'<div class="otitle">'+esc(o.title)+'</div>':'')+
+    (o.sub?'<div class="osub">'+esc(o.sub)+'</div>':'')+'</div>';
+}
+function renderOffer(){
+  var b=document.getElementById("offerBanner");
+  var html=offerHtml(offer);
+  b.innerHTML=html;
+  b.classList.toggle("hidden",!html);
+  b.classList.toggle("hasimg",!!offer.img);
+}
+function renderChips(){
+  document.getElementById("chips").innerHTML = menu.map(function(c){
+    return '<button data-cat="'+c.id+'">'+esc(c.name)+'</button>';
+  }).join("");
+}
+function cardHtml(it){
+  var qty = cart[it.id]||0;
+  var ctrl;
+  if (!it.available) ctrl = '<button class="addbtn" disabled>আজ শেষ</button>';
+  else if (qty===0) ctrl = '<button class="addbtn" data-add="'+it.id+'">+ যোগ করুন</button>';
+  else ctrl = '<div class="stepper"><button data-dec="'+it.id+'" aria-label="কমান">−</button>'+
+              '<span class="qty">'+qty+'</span><button data-inc="'+it.id+'" aria-label="বাড়ান">+</button></div>';
+  var pct = discountPct(it.price,it.oldPrice);
+  return '<div class="card"><div class="ph"><img loading="lazy" src="'+esc(imgSrc(it.img))+'" alt="'+esc(it.name)+'">'+
+    (pct?'<span class="off">'+pct+'% ছাড়</span>':'')+
+    '<span class="price">৳'+it.price+(pct?'<span class="old">৳'+it.oldPrice+'</span>':'')+'</span>'+
+    (it.available?'':'<div class="soldout">শেষ</div>')+
+    '</div><div class="body"><div class="name">'+esc(it.name)+'</div>'+ctrl+'</div></div>';
+}
+function renderMenu(){
+  var q = searchQ.trim();
+  var html = "", any=false;
+  menu.forEach(function(c){
+    var items = c.items.filter(function(it){ return !q || it.name.indexOf(q)>-1; });
+    if (!items.length && (q || c.items.length)) return;
+    any = true;
+    var head = c.img ?
+      '<div class="cat-banner"><img loading="lazy" src="'+esc(imgSrc(c.img))+'" alt="'+esc(c.name)+'"><div class="shade"></div><h2>'+esc(c.name)+'</h2></div>' :
+      '<h2>'+esc(c.name)+'</h2>';
+    html += '<section class="cat" id="sec-'+c.id+'">'+head+'<div class="grid">'+
+            (items.length?items.map(cardHtml).join(""):'<div class="empty">শীঘ্রই আসছে…</div>')+'</div></section>';
+  });
+  document.getElementById("menu").innerHTML = any ? html :
+    '<div class="empty">“'+esc(q)+'” নামে কিছু পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';
+  renderChips();
+  updateCartBar();
+}
+function cartTotals(){
+  var count=0,total=0,savings=0;
+  Object.keys(cart).forEach(function(id){
+    var it=findItem(id); if(!it) return;
+    count+=cart[id]; total+=cart[id]*it.price;
+    if (discountPct(it.price,it.oldPrice)) savings+=cart[id]*(it.oldPrice-it.price);
+  });
+  return {count:count,total:total,savings:savings};
+}
+function updateCartBar(){
+  var t=cartTotals(), bar=document.getElementById("cartbar");
+  bar.classList.toggle("hidden", t.count===0);
+  document.getElementById("cartTotal").textContent = "৳"+t.total;
+  document.getElementById("cartCount").textContent = t.count+"টি আইটেম"+(tableSel?" · "+tableSel:"");
+}
+function setQty(id,q){
+  if (q<=0) delete cart[id]; else cart[id]=Math.min(q,99);
+  renderMenu();
+  if (document.getElementById("cartOverlay").classList.contains("open")) renderCart();
+}
+
+function renderCart(){
+  var ids=Object.keys(cart).filter(function(id){return findItem(id);});
+  document.getElementById("cartWhere").textContent = tableSel ?
+    "অর্ডার যাবে: "+tableSel : "টেবিল বেছে নেওয়া হয়নি — উপরে থেকে টেবিল বেছে নিন।";
+  document.getElementById("cartLines").innerHTML = ids.length ? ids.map(function(id){
+    var it=findItem(id), q=cart[id], pct=discountPct(it.price,it.oldPrice);
+    return '<div class="line"><img src="'+esc(imgSrc(it.img))+'" alt="">'+
+      '<div class="nm">'+esc(it.name)+'<span>৳'+it.price+' করে'+
+      (pct?' <s>৳'+it.oldPrice+'</s> <span class="offtxt">'+pct+'% ছাড়</span>':'')+'</span></div>'+
+      '<div class="stepper"><button data-dec="'+id+'">−</button><span class="qty">'+q+'</span><button data-inc="'+id+'">+</button></div>'+
+      '<div class="amt">৳'+(it.price*q)+'</div></div>';
+  }).join("") : '<div class="empty">কার্ট খালি। মেনু থেকে খাবার যোগ করুন।</div>';
+  var t=cartTotals();
+  document.getElementById("grandTotal").textContent = "৳"+t.total;
+  document.getElementById("savingsRow").style.display = t.savings>0 ? "flex" : "none";
+  document.getElementById("savingsAmt").textContent = "৳"+t.savings;
+}
+function sendWhatsApp(){
+  var ids=Object.keys(cart).filter(function(id){return findItem(id);});
+  if (!ids.length){ toast("আগে মেনু থেকে খাবার যোগ করুন"); return; }
+  if (!tableSel){ toast("আগে টেবিল নম্বর বেছে নিন"); closeSheet("cartOverlay");
+    document.querySelector(".tablebar").scrollIntoView({behavior:"smooth"}); return; }
+  var lines=["আসসালামু আলাইকুম! মালাই এন্ড মোর থেকে অর্ডার","অর্ডার: "+tableSel,"----------------"];
+  ids.forEach(function(id){
+    var it=findItem(id), pct=discountPct(it.price,it.oldPrice);
+    lines.push("• "+it.name+" × "+cart[id]+" = ৳"+(it.price*cart[id])+
+      (pct?" (আগের দাম ৳"+it.oldPrice+", "+pct+"% ছাড়)":""));
+  });
+  lines.push("----------------");
+  var t=cartTotals();
+  if (t.savings>0) lines.push("ডিসকাউন্টে সাশ্রয়: ৳"+t.savings);
+  lines.push("মোট: ৳"+t.total);
+  var name=document.getElementById("custName").value.trim();
+  var note=document.getElementById("custNote").value.trim();
+  if (name) lines.push("নাম: "+name);
+  if (note) lines.push("নোট: "+note);
+  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+}
+
+function openSheet(id){ document.getElementById(id).classList.add("open"); }
+function closeSheet(id){ document.getElementById(id).classList.remove("open"); }
+document.querySelectorAll("[data-close]").forEach(function(b){
+  b.addEventListener("click",function(){ closeSheet(b.getAttribute("data-close")); });
+});
+document.querySelectorAll(".overlay").forEach(function(o){
+  o.addEventListener("click",function(e){ if(e.target===o) o.classList.remove("open"); });
+});
+
+document.getElementById("tables").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  tableSel=b.getAttribute("data-t");
+  document.querySelectorAll("#tables button").forEach(function(x){x.classList.toggle("on",x===b);});
+  updateCartBar(); toast(tableSel+" বেছে নেওয়া হয়েছে");
+});
+document.getElementById("search").addEventListener("input",function(e){ searchQ=e.target.value; renderMenu(); });
+document.getElementById("chips").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#chips button").forEach(function(x){x.classList.toggle("on",x===b);});
+  var sec=document.getElementById("sec-"+b.getAttribute("data-cat"));
+  if (sec) sec.scrollIntoView({behavior:"smooth"});
+});
+document.body.addEventListener("click",function(e){
+  var add=e.target.closest("[data-add]"), inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
+  if (add){ setQty(add.getAttribute("data-add"),1); toast("যোগ হয়েছে"); }
+  else if (inc){ var id=inc.getAttribute("data-inc"); setQty(id,(cart[id]||0)+1); }
+  else if (dec){ var id2=dec.getAttribute("data-dec"); setQty(id2,(cart[id2]||0)-1); }
+});
+document.getElementById("openCart").addEventListener("click",function(){ renderCart(); openSheet("cartOverlay"); });
+document.getElementById("sendWa").addEventListener("click",sendWhatsApp);
+document.getElementById("clearCart").addEventListener("click",function(){
+  cart={}; renderMenu(); renderCart(); toast("কার্ট খালি করা হয়েছে");
+});
+
+/* ---------- Admin ---------- */
+var pickedPhoto = PHOTOS[0], uploadedPhoto = "";
+var pickedCatPhoto = "", uploadedCatPhoto = "", pendingCatId = "";
+document.getElementById("gearBtn").addEventListener("click",function(){
+  openSheet("adminOverlay");
+  setTimeout(function(){ document.getElementById("pinInput").focus(); },80);
+});
+function tryPin(){
+  if (document.getElementById("pinInput").value===ADMIN_PIN){
+    document.getElementById("pinView").style.display="none";
+    document.getElementById("adminView").style.display="block";
+    renderAdmin(); syncOfferForm();
+  } else toast("PIN ভুল হয়েছে");
+}
+document.getElementById("pinBtn").addEventListener("click",tryPin);
+document.getElementById("pinInput").addEventListener("keydown",function(e){ if(e.key==="Enter") tryPin(); });
+
+function renderAdmin(){
+  document.getElementById("newCat").innerHTML = menu.map(function(c){
+    return '<option value="'+c.id+'">'+esc(c.name)+'</option>';
+  }).join("");
+  document.getElementById("photoPick").innerHTML = PHOTOS.map(function(p){
+    return '<img src="assets/'+p+'" data-photo="'+p+'" class="'+(p===pickedPhoto&&!uploadedPhoto?"sel":"")+'" alt="">';
+  }).join("");
+  document.getElementById("catPhotoPick").innerHTML = PHOTOS.map(function(p){
+    return '<img src="assets/'+p+'" data-catphoto="'+p+'" class="'+(p===pickedCatPhoto&&!uploadedCatPhoto?"sel":"")+'" alt="">';
+  }).join("");
+  document.getElementById("adminList").innerHTML = menu.map(function(c){
+    return '<div class="adm-cat"><div class="adm-cat-head">'+
+      (c.img?'<img src="'+esc(imgSrc(c.img))+'" alt="">':'')+
+      '<h3>'+esc(c.name)+'</h3>'+
+      '<button data-catimg="'+c.id+'">'+(c.img?"ছবি বদলান":"ছবি দিন")+'</button></div>'+c.items.map(function(it){
+      var pct=discountPct(it.price,it.oldPrice);
+      return '<div class="adm-row"><img src="'+esc(imgSrc(it.img))+'" alt="">'+
+        '<div class="grow"><input class="nm" data-name="'+it.id+'" value="'+esc(it.name)+'">'+
+        '<div class="pr">বর্তমান ৳<input class="price" type="number" min="0" data-price="'+it.id+'" value="'+it.price+'">'+
+        'আগের ৳<input class="price" type="number" min="0" placeholder="—" data-oldprice="'+it.id+'" value="'+(it.oldPrice||"")+'">'+
+        '<span class="pct" data-pct="'+it.id+'">'+(pct?pct+"% ছাড়":"")+'</span></div></div>'+
+        '<button class="tog'+(it.available?"":" off")+'" data-tog="'+it.id+'">'+(it.available?"চালু":"বন্ধ")+'</button>'+
+        '<button class="del" data-del="'+it.id+'" aria-label="মুছুন">🗑</button></div>';
+    }).join("")+'</div>';
+  }).join("");
+}
+document.getElementById("photoPick").addEventListener("click",function(e){
+  var im=e.target.closest("[data-photo]"); if(!im) return;
+  pickedPhoto=im.getAttribute("data-photo"); uploadedPhoto="";
+  document.getElementById("newPhotoFile").value="";
+  renderAdmin();
+});
+document.getElementById("catPhotoPick").addEventListener("click",function(e){
+  var im=e.target.closest("[data-catphoto]"); if(!im) return;
+  var p=im.getAttribute("data-catphoto");
+  pickedCatPhoto = (pickedCatPhoto===p && !uploadedCatPhoto) ? "" : p;
+  uploadedCatPhoto=""; document.getElementById("newCatPhotoFile").value="";
+  renderAdmin();
+  if (pickedCatPhoto) toast("ক্যাটাগরির ছবি বেছে নেওয়া হয়েছে");
+});
+function readCatPhoto(file,done){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var cv=document.createElement("canvas"); cv.width=1200; cv.height=500;
+      var ctx=cv.getContext("2d");
+      var s=Math.max(1200/img.width,500/img.height);
+      ctx.drawImage(img,(1200-img.width*s)/2,(500-img.height*s)/2,img.width*s,img.height*s);
+      done(cv.toDataURL("image/jpeg",0.82));
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+document.getElementById("newCatPhotoFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  readCatPhoto(f,function(data){ uploadedCatPhoto=data; renderAdmin(); toast("ক্যাটাগরির নিজের ছবি বেছে নেওয়া হয়েছে"); });
+});
+document.getElementById("catImgFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  readCatPhoto(f,function(data){
+    var cat=menu.filter(function(c){return c.id===pendingCatId;})[0];
+    if (cat){ cat.img=data; renderMenu(); renderAdmin(); toast("“"+cat.name+"” ক্যাটাগরির ছবি বসানো হয়েছে"); }
+  });
+  e.target.value="";
+});
+document.getElementById("newPhotoFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var cv=document.createElement("canvas"); cv.width=600; cv.height=450;
+      var ctx=cv.getContext("2d");
+      var s=Math.max(600/img.width,450/img.height);
+      ctx.drawImage(img,(600-img.width*s)/2,(450-img.height*s)/2,img.width*s,img.height*s);
+      uploadedPhoto=cv.toDataURL("image/jpeg",0.82);
+      renderAdmin(); toast("নিজের ছবি বেছে নেওয়া হয়েছে");
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(f);
+});
+document.getElementById("adminList").addEventListener("input",function(e){
+  var pr=e.target.closest("[data-price]"), op=e.target.closest("[data-oldprice]");
+  var id = pr?pr.getAttribute("data-price"):(op?op.getAttribute("data-oldprice"):null);
+  if (!id) return;
+  var row=e.target.closest(".adm-row");
+  var cur=+row.querySelector("[data-price]").value||0;
+  var old=+row.querySelector("[data-oldprice]").value||0;
+  var pct=discountPct(cur,old);
+  row.querySelector("[data-pct]").textContent = pct?pct+"% ছাড়":"";
+});
+document.getElementById("adminList").addEventListener("change",function(e){
+  var nm=e.target.closest("[data-name]"), pr=e.target.closest("[data-price]"), op=e.target.closest("[data-oldprice]");
+  if (nm){ var it=findItem(nm.getAttribute("data-name")); if(it){ it.name=nm.value.trim()||it.name; renderMenu(); toast("নাম বদলানো হয়েছে"); } }
+  if (pr){ var it2=findItem(pr.getAttribute("data-price")); if(it2){ it2.price=Math.max(0,+pr.value||0); renderMenu();
+    var p=discountPct(it2.price,it2.oldPrice); toast("বর্তমান দাম: ৳"+it2.price+(p?" ("+p+"% ছাড়)":"")); } }
+  if (op){ var it3=findItem(op.getAttribute("data-oldprice")); if(it3){ it3.oldPrice=Math.max(0,+op.value||0); renderMenu();
+    var p2=discountPct(it3.price,it3.oldPrice);
+    toast(it3.oldPrice?(p2?"আগের দাম ৳"+it3.oldPrice+" — "+p2+"% ছাড়":"আগের দাম বর্তমানের চেয়ে বেশি হলেই ছাড় দেখাবে"):"ডিসকাউন্ট তুলে দেওয়া হয়েছে"); } }
+});
+document.getElementById("adminList").addEventListener("click",function(e){
+  var tog=e.target.closest("[data-tog]"), del=e.target.closest("[data-del]"), cimg=e.target.closest("[data-catimg]");
+  if (cimg){ pendingCatId=cimg.getAttribute("data-catimg"); document.getElementById("catImgFile").click(); return; }
+  if (tog){ var it=findItem(tog.getAttribute("data-tog")); it.available=!it.available; renderMenu(); renderAdmin(); }
+  if (del){
+    var id=del.getAttribute("data-del"), it2=findItem(id);
+    menu.forEach(function(c){ c.items=c.items.filter(function(x){return x.id!==id;}); });
+    delete cart[id]; renderMenu(); renderAdmin(); toast("“"+it2.name+"” মুছে ফেলা হয়েছে");
+  }
+});
+function updateNewDiscPreview(){
+  var price=+document.getElementById("newPrice").value||0;
+  var old=+document.getElementById("newOldPrice").value||0;
+  var pct=discountPct(price,old);
+  document.getElementById("newDiscPreview").textContent = pct ?
+    "ডিসকাউন্ট: "+pct+"% ছাড় (আগের দাম ৳"+old+" → বর্তমান ৳"+price+")" :
+    (old>0 && price>0 ? "আগের দাম বর্তমান দামের চেয়ে বেশি হলেই ছাড় দেখাবে" : "");
+}
+document.getElementById("newPrice").addEventListener("input",updateNewDiscPreview);
+document.getElementById("newOldPrice").addEventListener("input",updateNewDiscPreview);
+document.getElementById("addItemBtn").addEventListener("click",function(){
+  var name=document.getElementById("newName").value.trim();
+  var price=+document.getElementById("newPrice").value;
+  var oldPrice=+document.getElementById("newOldPrice").value||0;
+  var catId=document.getElementById("newCat").value;
+  if (!name){ toast("আইটেমের নাম লিখুন"); return; }
+  if (!price || price<1){ toast("সঠিক বর্তমান দাম লিখুন"); return; }
+  var cat=menu.filter(function(c){return c.id===catId;})[0];
+  cat.items.push({id:"i"+(uid++),name:name,price:price,oldPrice:oldPrice,img:uploadedPhoto||pickedPhoto,available:true});
+  document.getElementById("newName").value=""; document.getElementById("newPrice").value="";
+  document.getElementById("newOldPrice").value=""; updateNewDiscPreview();
+  uploadedPhoto=""; document.getElementById("newPhotoFile").value="";
+  renderMenu(); renderAdmin(); toast("“"+name+"” যোগ হয়েছে");
+});
+document.getElementById("addCatBtn").addEventListener("click",function(){
+  var name=document.getElementById("newCatName").value.trim();
+  if (!name){ toast("ক্যাটাগরির নাম লিখুন"); return; }
+  var img=uploadedCatPhoto||pickedCatPhoto||"";
+  menu.push({id:"c"+(uid++),name:name,img:img,items:[]});
+  document.getElementById("newCatName").value="";
+  pickedCatPhoto=""; uploadedCatPhoto=""; document.getElementById("newCatPhotoFile").value="";
+  renderMenu(); renderAdmin();
+  toast(img?"ছবিসহ ক্যাটাগরি যোগ হয়েছে":"ক্যাটাগরি যোগ হয়েছে");
+});
+/* ---------- Offer banner (admin) ---------- */
+var offerPhoto = "";
+function draftOffer(){
+  return {title:document.getElementById("offerTitle").value.trim(),
+          sub:document.getElementById("offerSub").value.trim(),
+          img:offerPhoto||offer.img||""};
+}
+function updateOfferPreview(){
+  var d=draftOffer(), html=offerHtml(d);
+  document.getElementById("offerPreview").innerHTML = html ?
+    '<div class="offer'+(d.img?" hasimg":"")+'">'+html+'</div>' : "";
+}
+function syncOfferForm(){
+  document.getElementById("offerTitle").value=offer.title||"";
+  document.getElementById("offerSub").value=offer.sub||"";
+  offerPhoto=""; document.getElementById("offerPhotoFile").value="";
+  updateOfferPreview();
+}
+document.getElementById("offerTitle").addEventListener("input",updateOfferPreview);
+document.getElementById("offerSub").addEventListener("input",updateOfferPreview);
+document.getElementById("offerPhotoFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var cv=document.createElement("canvas"); cv.width=1200; cv.height=600;
+      var ctx=cv.getContext("2d");
+      var s=Math.max(1200/img.width,600/img.height);
+      ctx.drawImage(img,(1200-img.width*s)/2,(600-img.height*s)/2,img.width*s,img.height*s);
+      offerPhoto=cv.toDataURL("image/jpeg",0.82);
+      updateOfferPreview(); toast("অফারের ছবি বেছে নেওয়া হয়েছে");
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(f);
+});
+document.getElementById("saveOfferBtn").addEventListener("click",function(){
+  var d=draftOffer();
+  if (!d.title && !d.img){ toast("অফারের লেখা বা ছবি দিন"); return; }
+  offer=d; renderOffer(); updateOfferPreview();
+  toast("অফার চালু হয়েছে — উপরে ব্যানার দেখাচ্ছে");
+});
+document.getElementById("removeOfferBtn").addEventListener("click",function(){
+  offer={title:"",sub:"",img:""}; renderOffer(); syncOfferForm();
+  toast("অফার বন্ধ করা হয়েছে");
+});
+function menuJson(){
+  return JSON.stringify({
+    offer:{title:offer.title,sub:offer.sub,img:offer.img},
+    menu:menu.map(function(c){
+      return {name:c.name,img:c.img||"",items:c.items.map(function(it){
+        return {name:it.name,price:it.price,oldPrice:it.oldPrice||0,img:it.img,available:it.available};
+      })};
+    })
+  },null,1);
+}
+document.getElementById("exportBtn").addEventListener("click",function(){
+  var blob=new Blob([menuJson()],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="malai-and-more-menu.json"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("মেনু ফাইল সেভ হয়েছে");
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  if (navigator.clipboard) navigator.clipboard.writeText(menuJson()).then(function(){ toast("মেনু কপি হয়েছে"); });
+  else toast("কপি করা যাচ্ছে না — ফাইল সেভ করুন");
+});
+document.getElementById("importBtn").addEventListener("click",function(){
+  document.getElementById("importFile").click();
+});
+document.getElementById("importFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      var list=Array.isArray(data)?data:data.menu;
+      if (!Array.isArray(list) || !list.length || !list[0].items) throw 0;
+      menu=buildMenu(list); cart={};
+      var o=(!Array.isArray(data) && data.offer)?data.offer:{};
+      offer={title:String(o.title||""),sub:String(o.sub||""),img:o.img?safeImg(o.img):""};
+      renderMenu(); renderAdmin(); renderOffer(); syncOfferForm();
+      toast("সেভ করা মেনু লোড হয়েছে");
+    }catch(err){ toast("এই ফাইলটি ঠিক নয়"); }
+  };
+  reader.readAsText(f); e.target.value="";
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  menu=buildMenu(DEFAULT_MENU); cart={}; offer={title:"",sub:"",img:""};
+  renderMenu(); renderAdmin(); renderOffer(); syncOfferForm();
+  toast("আগের মেনুতে ফেরা হয়েছে");
+});
+
+renderMenu();
+renderOffer();
+</script>
+</body>
+</html>
