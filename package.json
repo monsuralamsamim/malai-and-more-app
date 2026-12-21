@@ -1,0 +1,16 @@
+{
+  "name": "malai-and-more-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Malai and More - Bengali cafe menu and WhatsApp order app (Android via Capacitor)",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}
